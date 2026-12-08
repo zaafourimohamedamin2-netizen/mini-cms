@@ -1,0 +1,17 @@
+<?php
+namespace App\Http\Controllers;
+use App\Http\Requests\StoreTagRequest;
+use App\Http\Requests\UpdateTagRequest;
+use App\Models\Tag;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+class TagController extends Controller
+{
+ public function index(): View { Gate::authorize('manage-tags'); return view('admin.tags.index',['tags'=>Tag::withCount('posts')->orderBy('name')->get()]); }
+ public function create(): View { Gate::authorize('manage-tags'); return view('admin.tags.form',['tag'=>new Tag,'action'=>route('admin.tags.store'),'method'=>'POST']); }
+ public function store(StoreTagRequest $request): RedirectResponse { Tag::create($request->validated()); return redirect()->route('admin.tags.index')->with('success','Tag créé.'); }
+ public function edit(Tag $tag): View { Gate::authorize('manage-tags'); return view('admin.tags.form',['tag'=>$tag,'action'=>route('admin.tags.update',$tag),'method'=>'PUT']); }
+ public function update(UpdateTagRequest $request,Tag $tag): RedirectResponse { $tag->update($request->validated()); return redirect()->route('admin.tags.index')->with('success','Tag mis à jour.'); }
+ public function destroy(Tag $tag): RedirectResponse { Gate::authorize('manage-tags'); $tag->delete(); return back()->with('success','Tag supprimé.'); }
+}

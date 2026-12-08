@@ -1,0 +1,1 @@
+<x-layouts.app><div class="empty-state"><span class="eyebrow">ERREUR 404</span><h1>Article introuvable</h1><p>Cet article n'existe pas ou a été supprimé.</p><a class="button primary" href="{{ route('posts.index') }}">Voir tous les articles</a></div></x-layouts.app>
